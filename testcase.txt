@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Buggy Website</title>
+    <style>
+        body {
+            background-color: lightblue
+            font-family: Arial;
+        }
+
+        h1 {
+            color: red;
+        }
+
+        button {
+            padding: 10px;
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to My Website<h1>  <!-- ❌ Tag not closed properly -->
+
+    <p id="message">Click the button below!</p>
+
+    <button onclick="changeText()">Click Me</button>
+
+    <script>
+        function changeText() {
+            document.getElementById("messege").innerHTML = "You clicked the button!"
+        }
+
+        let number = 10;
+        if(number = 5) {
+            console.log("Number is 5")
+        }
+
+        console.log("This is buggy website"
+    </script>
+
+</body>
+</html>
