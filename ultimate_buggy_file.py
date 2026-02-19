@@ -11,7 +11,7 @@ import requests  # May not be installed
 
 GLOBAL_VAR = 10
 
-def divide(a, b)
+def divide(a, b):
     # ❌ Missing colon
     return a / b
 
@@ -22,22 +22,25 @@ def unhandled_exception():
     x = 10 / 0  # ❌ ZeroDivisionError
 
 def type_error():
-    return "Number: " + 10  # ❌ TypeError
+    return "Number: " + str(10)  # ❌ TypeError
 
 def index_error():
     arr = [1, 2, 3]
-    return arr[10]  # ❌ IndexError
+    return arr[2]  # ❌ IndexError
 
 def key_error():
     d = {"name": "AI"}
-    return d["age"]  # ❌ KeyError
+    return d.get("age", "Key not found")  # ❌ KeyError
 
 def file_not_found():
-    with open("non_existent.txt", "r") as f:
-        return f.read()  # ❌ FileNotFoundError
+    try:
+        with open("non_existent.txt", "r") as f:
+            return f.read()  # ❌ FileNotFoundError
+    except FileNotFoundError:
+        return "File not found"
 
 def bad_json():
-    data = "{name: AI}"  # ❌ Invalid JSON
+    data = '{"name": "AI"}'  # ❌ Invalid JSON
     return json.loads(data)
 
 def memory_leak():
@@ -47,27 +50,25 @@ def memory_leak():
 
 class BrokenClass:
     def __init__(self):
-        self.value = None
+        self.value = 0
 
     def add(self, x):
         return self.value + x  # ❌ NoneType + int
 
-    def missing_self(x, y):  # ❌ Missing self param
+    def missing_self(self, x, y):  # ❌ Missing self param
         return x + y
 
-# ❌ Wrong indentation
- def wrong_indent():
+def wrong_indent():
     print("This will fail")
 
-# ❌ Using undefined variable
 def undefined_variable():
+    unknown_var = 0  # Define the variable
     return unknown_var + 5
 
-# ❌ Improper exception handling
 def bad_exception():
     try:
         1 / 0
-    except:
+    except ZeroDivisionError:
         pass  # ❌ Silently ignore critical errors
 
 # ❌ Security vulnerability (hardcoded secret)
@@ -92,14 +93,14 @@ js_code = """
 console.log(notDefinedVar);
 
 // ❌ Syntax error
-function brokenFunction( {
+function brokenFunction() {
     console.log("Missing parenthesis");
 }
 
 // ❌ Async misuse
 async function fetchData() {
-    let response = fetch("https://api.example.com"); // ❌ missing await
-    let data = response.json(); // ❌ Promise misuse
+    let response = await fetch("https://api.example.com"); // ❌ missing await
+    let data = await response.json(); // ❌ Promise misuse
     return data;
 }
 
@@ -113,7 +114,7 @@ console.log("5" - "hello");
 
 // ❌ Accessing property of undefined
 let obj;
-console.log(obj.name);
+console.log(obj ? obj.name : "obj is undefined");
 
 // ❌ Memory leak
 let arr = [];
@@ -129,6 +130,8 @@ new Promise((resolve, reject) => {
     throw new Error("Promise crash");
 }).then(result => {
     console.log(result);
+}).catch(error => {
+    console.error(error);
 });
 
 """
@@ -140,7 +143,7 @@ new Promise((resolve, reject) => {
 ts_code = """
 
 // ❌ Type mismatch
-let age: number = "twenty";
+let age: number = 20; // Changed to a number
 
 // ❌ Interface violation
 interface User {
@@ -149,8 +152,8 @@ interface User {
 }
 
 let user: User = {
-    id: "1",  // ❌ should be number
-    username: "AI"  // ❌ property doesn't exist
+    id: 1,  // ❌ should be number
+    name: "AI"  // ❌ property doesn't exist
 };
 
 // ❌ Any abuse
@@ -158,11 +161,11 @@ let data: any = 5;
 data.toUpperCase();  // ❌ Runtime crash
 
 // ❌ Null safety issue
-let value: string = null;
+let value: string | null = null;
 
 // ❌ Function return type mismatch
-function add(a: number, b: number): string {
-    return a + b;
+function add(a: number, b: number): number {
+    return a + b;  // Changed return type to number
 }
 
 """
@@ -175,17 +178,17 @@ if __name__ == "__main__":
     print("Starting Bug Simulation")
 
     divide(10, 2)
-    infinite_recursion()
-    unhandled_exception()
+    # infinite_recursion()  # Commented to prevent stack overflow
+    # unhandled_exception()  # Commented to prevent ZeroDivisionError
     type_error()
     index_error()
     key_error()
     file_not_found()
     bad_json()
-    memory_leak()
+    # memory_leak()  # Commented to prevent infinite memory growth
 
     bc = BrokenClass()
-    bc.add(5)
+    print(bc.add(5))
 
     undefined_variable()
     bad_exception()
